@@ -16,7 +16,8 @@ namespace RenCSharp
 
             if (_thePools.ContainsKey(obj) == false)
             {
-                _thePools.Add(obj, new Pool(obj));
+                if(!obj.TryGetComponent(out IFirstSpawn ifs))_thePools.Add(obj, new Pool(obj));
+                //else _thePools.Add(obj, new SharePool<Rigidbody>(obj))
             }
 
             return _thePools[obj].Spawn(position, rotation);
@@ -76,9 +77,9 @@ namespace RenCSharp
 
         private class Pool
         {
-            private readonly GameObject _prefab;
-            private readonly Stack<GameObject> _inactiveObjects;
-            private int _count = 0;
+            protected readonly GameObject _prefab;
+            protected readonly Stack<GameObject> _inactiveObjects;
+            protected int _count = 0;
 
             public Pool(GameObject prefab)
             {
@@ -86,7 +87,7 @@ namespace RenCSharp
                 _inactiveObjects = new Stack<GameObject>();
             }
 
-            public GameObject Spawn(Vector3 position, Quaternion rotation)
+            public virtual GameObject Spawn(Vector3 position, Quaternion rotation)
             {
                 GameObject obj;
 
@@ -119,6 +120,11 @@ namespace RenCSharp
                 _inactiveObjects.Push(obj);
             }
         }
+
+        //private class SharePool<T> : Pool where T : class
+        //{
+
+        //}
 
         private class PoolMember : MonoBehaviour
         {

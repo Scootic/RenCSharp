@@ -238,6 +238,7 @@ GameObject:
   - component: {fileID: 4104835192441861327}
   - component: {fileID: 8377995820507028729}
   - component: {fileID: 7574031852360068791}
+  - component: {fileID: 7706302290351733714}
   m_Layer: 6
   m_Name: Beam
   m_TagString: Untagged
@@ -284,7 +285,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 2100000, guid: 00eea2242adb0cf4d86c3be115ac8576, type: 2}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
@@ -292,8 +293,8 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -701296667, guid: b04329ab4df5f824f9a641576eab56dc, type: 3}
-  m_Type: 2
+  m_Sprite: {fileID: 21300000, guid: 56cf1de319f82b742bb77c2bf78172f3, type: 3}
+  m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 4
@@ -302,6 +303,19 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 0.4
+--- !u!114 &7706302290351733714
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5663606195665887278}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3a76c3ab27eb8e949b6dc1ab2ae49c90, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  updateRatioUpdate: 0
 --- !u!1 &6563492682720461145
 GameObject:
   m_ObjectHideFlags: 0

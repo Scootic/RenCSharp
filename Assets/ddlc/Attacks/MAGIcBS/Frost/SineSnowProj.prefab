@@ -140,10 +140,18 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   movementType:
     rid: 268099750562627703
+  onHitEffects: []
+  despawnType:
+    rid: 7022833169092837448
+  updateTypes:
+  - rid: 7022833169092837453
+  customUpdateWhileInactive: 1
+  customUpdateWhileActive: 1
+  movementWhileInactive: 1
+  movementWhileActive: 1
   damageOverTime: 0
   destroyOnHit: 1
   baseDamage: 2
-  moveSpeed: 300
   lifetime: 10
   spawnSoundVol: 0.3
   colliderEnableTime: 0.1
@@ -157,5 +165,15 @@ MonoBehaviour:
       type: {class: SineWave_Projectile_MovementType, ns: RenCSharp.Combat.Enemies, asm: Enemies}
       data:
         speed: 300
+        movementSetsRotation: 0
         frequency: 3
         amplitude: 0.75
+    - rid: 7022833169092837448
+      type: {class: Empty_Projectile_DespawnType, ns: RenCSharp.Combat.Enemies, asm: Enemies}
+      data: 
+    - rid: 7022833169092837453
+      type: {class: Rotating_Projectile_CustomUpdate, ns: RenCSharp.Combat.Enemies, asm: Enemies}
+      data:
+        guyToRotate: {fileID: 2711639654553654952}
+        rotationSpeed: 180
+        rotationDeviation: 90
