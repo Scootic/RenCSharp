@@ -1,6 +1,5 @@
 using System.Collections;
 using System.Collections.Generic;
-using System.Linq;
 using UnityEngine;
 namespace RenCSharp
 {
@@ -22,7 +21,14 @@ namespace RenCSharp
 
             return _thePools[obj].Spawn(position, rotation);
         }
-
+        /// <summary>
+        /// Spawns a GameObject in a pool that shares an object of type T.
+        /// </summary>
+        /// <typeparam name="T">The type of object you want shared between all elements in the pool.</typeparam>
+        /// <param name="obj">GameObject prefab to spawn.</param>
+        /// <param name="position">Initial position</param>
+        /// <param name="rotation">Initial rotation</param>
+        /// <returns>The spawned (enabled) GameObject.</returns>
         public static GameObject Spawn<T>(GameObject obj, Vector3 position, Quaternion rotation) where T : class
         {
             _thePools ??= new();
@@ -44,7 +50,15 @@ namespace RenCSharp
 
             return _thePools[obj].Spawn(position, rotation).GetComponent<T>();
         }
-
+        /// <summary>
+        /// Spawns a GameObject in a shared pool of type 'U', returning the attached component of type 'T'.
+        /// </summary>
+        /// <typeparam name="T">The type of component you want.</typeparam>
+        /// <typeparam name="U">The type of object shared between the pool.</typeparam>
+        /// <param name="obj">Prefab GO</param>
+        /// <param name="position">Where it's spawned.</param>
+        /// <param name="rotation">Initial rotation.</param>
+        /// <returns>The component of type 'T' attached to the newly spawned (enabled) GameObject.</returns>
         public static T SpawnComponent<T, U>(GameObject obj, Vector3 position, Quaternion rotation) where T : Component where U : class
         {
             _thePools ??= new();
@@ -173,7 +187,7 @@ namespace RenCSharp
             public T SharedElement { get { return _sharedElement; } set { _sharedElement = value; } }
             public SharePool(GameObject prefab) : base(prefab)
             {
-                Debug.Log("Created new shared pool");
+                //Debug.Log("Created new shared pool");
             }
 
             public SharePool(GameObject prefab, T sharedElement) : base(prefab)

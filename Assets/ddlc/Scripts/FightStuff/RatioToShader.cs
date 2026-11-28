@@ -22,9 +22,8 @@ namespace RenCSharp
             if (mat == null)
             {
                 Image img = me.GetComponent<Image>();
-                if (TryGetComponent(out PoolMember pm) && pm.MyPool is Object_Pooling.SharePool<Material>)
+                if (TryGetComponent(out PoolMember pm) && pm.MyPool is Object_Pooling.SharePool<Material> share)
                 {
-                    Object_Pooling.SharePool<Material> share = pm.MyPool as Object_Pooling.SharePool<Material>;
                     if (share.SharedElement == null) share.SharedElement = new Material(img.material);
                     mat = share.SharedElement;
                 }
