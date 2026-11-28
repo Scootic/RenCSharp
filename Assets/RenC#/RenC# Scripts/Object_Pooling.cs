@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 namespace RenCSharp
 {
@@ -12,24 +13,45 @@ namespace RenCSharp
 
         public static GameObject Spawn(GameObject obj, Vector3 position, Quaternion rotation)
         {
-            _thePools ??= new Dictionary<GameObject, Pool>();
+            _thePools ??= new();
 
             if (_thePools.ContainsKey(obj) == false)
             {
-                if(!obj.TryGetComponent(out IFirstSpawn ifs))_thePools.Add(obj, new Pool(obj));
-                //else _thePools.Add(obj, new SharePool<Rigidbody>(obj))
+                _thePools.Add(obj, new Pool(obj));
             }
 
             return _thePools[obj].Spawn(position, rotation);
         }
 
-        public static T Spawn<T>(GameObject obj, Vector3 position, Quaternion rotation) where T : Component
+        public static GameObject Spawn<T>(GameObject obj, Vector3 position, Quaternion rotation) where T : class
+        {
+            _thePools ??= new();
+            if (!_thePools.ContainsKey(obj))
+            {
+                _thePools.Add(obj, new SharePool<T>(obj));
+            }
+            return _thePools[obj].Spawn(position, rotation);
+        }
+
+        public static T SpawnComponent<T>(GameObject obj, Vector3 position, Quaternion rotation) where T : Component
         {
             _thePools ??= new Dictionary<GameObject, Pool>();
 
             if (_thePools.ContainsKey(obj) == false)
             {
                 _thePools.Add(obj, new Pool(obj));
+            }
+
+            return _thePools[obj].Spawn(position, rotation).GetComponent<T>();
+        }
+
+        public static T SpawnComponent<T, U>(GameObject obj, Vector3 position, Quaternion rotation) where T : Component where U : class
+        {
+            _thePools ??= new();
+
+            if (!_thePools.ContainsKey(obj))
+            {
+                _thePools.Add(obj, new SharePool<U>(obj));
             }
 
             return _thePools[obj].Spawn(position, rotation).GetComponent<T>();
@@ -75,7 +97,23 @@ namespace RenCSharp
             }
         }
 
-        private class Pool
+        public static void DeletePool(GameObject obj)
+        {
+            if (!_thePools.ContainsKey(obj)) return;
+            _thePools[obj].DeleteAll();
+            _thePools.Remove(obj);
+        }
+
+        public static void ClearAllPools()
+        {
+            foreach(KeyValuePair<GameObject, Pool> kvp in _thePools)
+            {
+                kvp.Value.DeleteAll();
+            }
+            _thePools.Clear();
+        }
+
+        public class Pool
         {
             protected readonly GameObject _prefab;
             protected readonly Stack<GameObject> _inactiveObjects;
@@ -119,17 +157,41 @@ namespace RenCSharp
                 obj.SetActive(false);
                 _inactiveObjects.Push(obj);
             }
+
+            public virtual void DeleteAll()
+            {
+                for (int i = _inactiveObjects.Count - 1; i >= 0; i--)
+                {
+                    GameObject.DestroyImmediate(_inactiveObjects.Pop());
+                }
+            }
         }
 
-        //private class SharePool<T> : Pool where T : class
-        //{
+        public class SharePool<T> : Pool where T : class
+        {
+            protected T _sharedElement;
+            public T SharedElement { get { return _sharedElement; } set { _sharedElement = value; } }
+            public SharePool(GameObject prefab) : base(prefab)
+            {
+                Debug.Log("Created new shared pool");
+            }
 
-        //}
+            public SharePool(GameObject prefab, T sharedElement) : base(prefab)
+            {
+                _sharedElement = sharedElement;
+            }
 
-        private class PoolMember : MonoBehaviour
+            public override void DeleteAll()
+            {
+                base.DeleteAll();
+                _sharedElement = null;
+            }
+        }
+        public class PoolMember : MonoBehaviour
         {
             private Pool _myPoo;
             public Pool MyPool { get { return _myPoo; } set { _myPoo = value; } }
         }
     }
+    
 }

@@ -238,7 +238,6 @@ GameObject:
   - component: {fileID: 1361984296102342151}
   - component: {fileID: 8777038969373180513}
   - component: {fileID: 4184520233299656872}
-  - component: {fileID: 1831276932133060107}
   m_Layer: 6
   m_Name: Image
   m_TagString: Untagged
@@ -303,19 +302,6 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 0.4
---- !u!114 &1831276932133060107
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4580468593679951550}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3a76c3ab27eb8e949b6dc1ab2ae49c90, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  updateRatioUpdate: 0
 --- !u!1 &6563492682720461145
 GameObject:
   m_ObjectHideFlags: 0
@@ -329,6 +315,7 @@ GameObject:
   - component: {fileID: 4821465263989290493}
   - component: {fileID: 5318929957290242959}
   - component: {fileID: 711264266446520143}
+  - component: {fileID: 7063662616166337658}
   m_Layer: 6
   m_Name: counterclockwiseRotatingFIreBeam
   m_TagString: Untagged
@@ -460,3 +447,17 @@ MonoBehaviour:
         guyToRotate: {fileID: 6522541212112276086}
         rotationSpeed: -30
         rotationDeviation: 0
+--- !u!114 &7063662616166337658
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6563492682720461145}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3a76c3ab27eb8e949b6dc1ab2ae49c90, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  updateRatioUpdate: 0
+  me: {fileID: 1361984296102342151}

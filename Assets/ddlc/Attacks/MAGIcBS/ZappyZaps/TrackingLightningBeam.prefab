@@ -238,7 +238,6 @@ GameObject:
   - component: {fileID: 5126681133798775029}
   - component: {fileID: 2081620674505895520}
   - component: {fileID: 1679085733309136888}
-  - component: {fileID: 4249238132642409230}
   m_Layer: 6
   m_Name: lberam
   m_TagString: Untagged
@@ -303,19 +302,6 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 0.4
---- !u!114 &4249238132642409230
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5773476898206556548}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3a76c3ab27eb8e949b6dc1ab2ae49c90, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  updateRatioUpdate: 0
 --- !u!1 &6563492682720461145
 GameObject:
   m_ObjectHideFlags: 0
@@ -329,6 +315,7 @@ GameObject:
   - component: {fileID: 4821465263989290493}
   - component: {fileID: 5318929957290242959}
   - component: {fileID: 711264266446520143}
+  - component: {fileID: 6498095880959254738}
   m_Layer: 6
   m_Name: TrackingLightningBeam
   m_TagString: Untagged
@@ -455,3 +442,17 @@ MonoBehaviour:
         movementSetsRotation: 0
         homingStrength: 1
         careAboutAlignment: 0
+--- !u!114 &6498095880959254738
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6563492682720461145}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3a76c3ab27eb8e949b6dc1ab2ae49c90, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  updateRatioUpdate: 0
+  me: {fileID: 5126681133798775029}

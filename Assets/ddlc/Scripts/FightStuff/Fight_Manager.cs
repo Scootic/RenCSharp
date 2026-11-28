@@ -196,6 +196,7 @@ namespace RenCSharp.Combat
                 }
             }
             if (flavorTextRoutine != null) StopCoroutine(flavorTextRoutine);
+            Object_Pooling.ClearAllPools();
             if (!lostFight) //if we won that there battle
             {
                 Flag_Manager.SetFlag("PlayerCurHealth", Mathf.CeilToInt(curPlayer.CurrentHealth)); //we remember damage taken, for immersion lmao
@@ -222,15 +223,13 @@ namespace RenCSharp.Combat
             playerObj.transform.localPosition = Vector3.zero; //PLEASE PLEASE DON'T BE OUTSIDE OF THE BOX DAMN YOU
             yield return new WaitForSeconds(secondsBeforeFirstProj); //wait less than a second before immediately spawning an projectile
 
-            EnemyAttackTimelineData eatd = ea as EnemyAttackTimelineData;
-
-            if(eatd == null) //?
+            if(ea is EnemyAttackTimelineData eatd) //?
             {
-                yield return OldEnemyAttackRoutine(ea);
+                yield return EnemyAttackTimelineRoutine(eatd);
             }
             else
             {
-                yield return EnemyAttackTimelineRoutine(eatd);
+                yield return OldEnemyAttackRoutine(ea);
             }
  
             playerTurn = true;
@@ -239,6 +238,7 @@ namespace RenCSharp.Combat
                 if (activeProj[i].activeInHierarchy) Object_Pooling.Despawn(activeProj[i], true);
                 activeProj.RemoveAt(i);
             }
+            
             ea.ControlType.ExitControl(); //disable player dodge object and turn off its controls
             
             if (!singleAttack)
@@ -250,12 +250,16 @@ namespace RenCSharp.Combat
                     curAttackIndex = RandomHelper.NoRepeatRoll("RandomAttackID", curEnemy.MySO.RandomAttacks.Length); 
                 }
             }
+            else
+            {
+                Object_Pooling.ClearAllPools();
+            }
 
-            if (!lostFight) 
+            if (!lostFight)
             {
                 Player_Object.BeforeDisablePlayerAction?.Invoke();
                 playerObj.SetActive(false);
-                yield return CloseArena(); 
+                yield return CloseArena();
             }
 
             if(!singleAttack) yield return PlayerTurnRoutine();
@@ -282,16 +286,6 @@ namespace RenCSharp.Combat
         {
             GameObject go = (GameObject) obj;
             activeProj.Add(go);
-        }
-        private IEnumerator LostTheFight()
-        {
-            Textbox_String.PauseTextbox(false);
-            playerHolder.gameObject.SetActive(false);
-            yield return Textbox_String.RunThroughText(combatTextbox, "Good going idiot, you died! You're going back to the main menu now.");
-            yield return new WaitForSeconds(2);
-            Object_Factory.RemoveObject("EnemyObject");
-            Object_Factory.RemoveObject("PlayerObject");
-            ssl.LoadAnScene(1);
         }
 
         private async Awaitable LostTheFightAsync(bool singleAttack)
@@ -343,7 +337,9 @@ namespace RenCSharp.Combat
                         Vector3 spawnPosition = ea.SpawnPoints[randI];
                         Vector3 ogProjDir = ea.InitialDirections[randI];
 
-                        Base_Projectile cur = Object_Pooling.Spawn<Base_Projectile>(projToSpawn.gameObject, Vector3.zero, Quaternion.identity);
+                        Base_Projectile cur;
+                        if (!projToSpawn.TryGetComponent(out RatioToShader rts)) cur = Object_Pooling.SpawnComponent<Base_Projectile>(projToSpawn.gameObject, Vector3.zero, Quaternion.identity);
+                        else cur = Object_Pooling.SpawnComponent<Base_Projectile,Material>(projToSpawn.gameObject, Vector3.zero, Quaternion.identity);
                         cur.transform.SetParent(playerHolder);
                         cur.transform.localPosition = spawnPosition;
                         cur.UpdateMoveDir(ogProjDir, true);

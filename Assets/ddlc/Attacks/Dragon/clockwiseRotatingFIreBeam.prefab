@@ -240,6 +240,7 @@ GameObject:
   - component: {fileID: 4821465263989290493}
   - component: {fileID: 5318929957290242959}
   - component: {fileID: 711264266446520143}
+  - component: {fileID: 1075494312708548722}
   m_Layer: 6
   m_Name: clockwiseRotatingFIreBeam
   m_TagString: Untagged
@@ -371,6 +372,20 @@ MonoBehaviour:
         guyToRotate: {fileID: 6522541212112276086}
         rotationSpeed: 30
         rotationDeviation: 0
+--- !u!114 &1075494312708548722
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6563492682720461145}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3a76c3ab27eb8e949b6dc1ab2ae49c90, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  updateRatioUpdate: 0
+  me: {fileID: 58458217468591784}
 --- !u!1 &8023197531339259414
 GameObject:
   m_ObjectHideFlags: 0
@@ -382,7 +397,6 @@ GameObject:
   - component: {fileID: 58458217468591784}
   - component: {fileID: 5287332578797617923}
   - component: {fileID: 8492813966562731747}
-  - component: {fileID: 3559472725609166140}
   m_Layer: 6
   m_Name: thestupidbeam
   m_TagString: Untagged
@@ -429,7 +443,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 2100000, guid: 00eea2242adb0cf4d86c3be115ac8576, type: 2}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
@@ -447,16 +461,3 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 0.4
---- !u!114 &3559472725609166140
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8023197531339259414}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3a76c3ab27eb8e949b6dc1ab2ae49c90, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  updateRatioUpdate: 0
